@@ -73,8 +73,8 @@ function PublicStatus({token}:{token:string}){
   {result.data&&<><h2>Заказ №{result.data.id}</h2><Badge state={result.data.state}/><p>Обновлено {date(result.data.updated_at)}</p><p>Срок {date(result.data.deadline)}</p><p>{result.data.service_contact}</p></>}</div></main>;
 }
 export type Go=(path:string)=>void;
-function Link({path,go,children,className}:{path:string,go:Go,children:React.ReactNode,className?:string}){
- return <a className={className} href={path} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();go(path);}}>{children}</a>;
+function Link({path,go,children,className,current}:{path:string,go:Go,children:React.ReactNode,className?:string,current?:boolean}){
+ return <a className={className} href={path} aria-current={current?'page':undefined} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();go(path);}}>{children}</a>;
 }
 const stats=[
  {key:'active',label:'Активные заказы',icon:'list',view:'violet'},
@@ -111,9 +111,9 @@ function OrderList({rows,go,compact=false}:{rows?:Row[],go:Go,compact?:boolean})
  return <div className="order-list">
   <div className="order-row order-head"><span>Заказ</span><span>Клиент</span><span>Статус</span><span>{compact?'Срок':'Мастер и срок'}</span><span/></div>
   {rows.map(o=><Link go={go} path={'/orders/'+o.id} key={s(o.id)} className="order-row">
-   <span><b>{o.title}</b><small>№{o.id} · {label(o.kind)}</small></span><span className="cell-client"><span className="mobile-label">Клиент</span>{o.client}<small>{o.model||o.category}</small></span>
-   <span><Badge state={o.state}/></span>
-   <span className={o.deadline&&new Date(s(o.deadline))<new Date()&&o.state!=='closed'&&o.state!=='cancelled'?'overdue':''}>
+   <span className="cell-order"><b>{o.title}</b><small>№{o.id} · {label(o.kind)}</small></span><span className="cell-client"><span className="mobile-label">Клиент</span>{o.client}<small>{o.model||o.category}</small></span>
+   <span className="cell-status"><Badge state={o.state}/></span>
+   <span className={'cell-deadline '+(o.deadline&&new Date(s(o.deadline))<new Date()&&o.state!=='closed'&&o.state!=='cancelled'?'overdue':'')}>
      <span className="mobile-label">Срок</span>{date(o.deadline)}{!compact&&<small>{o.technician||'Без мастера'}</small>}
    </span><span className="row-arrow"><Icon name="arrow" size={16}/></span>
   </Link>)}
@@ -190,7 +190,7 @@ function App(){
    <nav aria-label="Разделы CRM">
     {nav.filter(([,p])=>!(user.role==='tech'&&['/contacts','/suppliers','/reports','/staff','/settings'].includes(p))
      &&!(user.role==='manager'&&['/staff','/settings'].includes(p))).map(([name,p,icon])=><Link go={go} path={p} key={p}
-      className={'nav-link '+((p===path||p==='/orders'&&path.startsWith('/orders/'))?'selected':'')}><Icon name={icon} size={17}/>{name}</Link>)}
+      className="nav-link" current={p===path||p==='/orders'&&path.startsWith('/orders/')}><Icon name={icon} size={17}/>{name}</Link>)}
    </nav>
    <Link go={go} path="/password" className="sidebar-profile"><span className="avatar">{initials}</span><span><b>{user.name}</b><small>{kinds[user.role]}</small></span></Link>
   </aside>
