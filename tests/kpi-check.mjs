@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+const url=process.env.CRM_TEST_URL??'http://127.0.0.1:5089';
+const q=await fetch(url+'/api/login',{method:'POST',headers:{'X-CRM-Request':'1','Content-Type':'application/json'},body:JSON.stringify({login:'admin',password:process.env.CRM_DEMO_PASSWORD})});
+assert.equal(q.status,200);
+const from=new Date(Date.now()-10*86400000).toISOString();
+const to=new Date(Date.now()+10*86400000).toISOString();
+const r=await fetch(url+'/api/kpi?'+new URLSearchParams({from,to}),{headers:{cookie:q.headers.get('set-cookie').split(';')[0]}});
+assert.equal(r.status,200);
+const {rows}=await r.json();
+const kpi=rows.find(row=>row.metric==='deadline'&&row.name==='KPI fixture');
+assert.equal(kpi.success,2);
+assert.equal(kpi.evaluated,4);
+assert.equal(kpi.waiting,1);
+assert.equal(kpi.missing,1);
+console.log(JSON.stringify({scenario:24,date:new Date().toISOString(),fixture:'deadline equality, 1 second late, waiting, missing, paused on time and overdue pending',kpi},null,2));

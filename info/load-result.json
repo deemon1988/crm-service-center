@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-04T20:57:13.377Z",
+  "concurrentSessions": 20,
+  "orders": 50039,
+  "list": {
+    "count": 200,
+    "p95": 519,
+    "max": 1163
+  },
+  "save": {
+    "count": 200,
+    "p95": 136,
+    "max": 602
+  },
+  "unit": "ms"
+}

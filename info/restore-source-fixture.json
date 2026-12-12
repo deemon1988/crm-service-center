@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-04T20:53:52.068Z",
+  "base": "http://127.0.0.1:5089",
+  "fixture": {
+    "contact": 5,
+    "orders": {
+      "own": 998842,
+      "other": 998841,
+      "repair": 998847,
+      "device": 998844
+    },
+    "workDocument": 18,
+    "partsDocument": 16
+  },
+  "checks": [
+    {
+      "number": "AUTH",
+      "result": "passed",
+      "detail": "Five accounts, restricted catalogs, invalid/empty login, CSRF header and revoked logout cookie."
+    },
+    {
+      "number": 1,
+      "result": "passed",
+      "detail": "Concurrent manager sessions received consecutive IDs 998842 and 998841."
+    },
+    {
+      "number": 2,
+      "result": "passed",
+      "detail": "Same key returned order 998843 again. A modified payload with that key was rejected."
+    },
+    {
+      "number": 3,
+      "result": "passed",
+      "detail": "Both phone spellings found the same contact. History, 5% discount and separately justified same-number contact verified."
+    },
+    {
+      "number": 4,
+      "result": "passed",
+      "detail": "Intake fields, exact upload, two-page receipt PDF and label PDF. Physical print and scanner remain unverified."
+    },
+    {
+      "number": 5,
+      "result": "passed",
+      "detail": "Matching technician selected. Different specialty produced an unassigned order and manager notification."
+    },
+    {
+      "number": 6,
+      "result": "passed",
+      "detail": "Own order visible. Another technician’s order and attachment returned 404."
+    },
+    {
+      "number": 7,
+      "result": "passed",
+      "detail": "Generated defect act and linked demand in one transaction. Repair remains open in parts status."
+    },
+    {
+      "number": 8,
+      "result": "passed",
+      "detail": "Purchase left stock unchanged. First receipt posted exactly 1, with 2 units still outstanding."
+    },
+    {
+      "number": 9,
+      "result": "passed",
+      "detail": "Issuance moved stock without reducing aggregate balance. Replay-safe consumption happened once and added one 500 ₽ act line."
+    },
+    {
+      "number": 10,
+      "result": "passed",
+      "detail": "Two distinct technicians and orders raced for one free unit. Responses 200 and 409, final stock 0."
+    },
+    {
+      "number": 11,
+      "result": "passed",
+      "detail": "Issued PDF SHA-256 unchanged: 794eb839fe0d68af926432b5f600ffd89731d2562c11c41784d500259aa4cbcc. Stored total 3000 ₽, current catalog 3900 ₽."
+    },
+    {
+      "number": 12,
+      "result": "passed",
+      "detail": "Two distinct requests for the same order and type opened draft 19. Unauthorized order remained unavailable."
+    },
+    {
+      "number": 13,
+      "result": "passed",
+      "detail": "Server independently reported missing signature and declared unconsumed materials."
+    },
+    {
+      "number": 14,
+      "result": "passed",
+      "detail": "Signed repair submitted with no-parts reason and produced no stock movements."
+    },
+    {
+      "number": 15,
+      "result": "passed",
+      "detail": "Technician rejected with 403. Manager also blocked pending completed verification."
+    },
+    {
+      "number": 16,
+      "result": "passed",
+      "detail": "No-answer attempt persisted with a callback time and order still in review."
+    },
+    {
+      "number": 17,
+      "result": "passed",
+      "detail": "1000 ₽ advance, 1200 ₽ client statement, 2000 ₽ debt from act and negative review retained. Closure blocked without resolution."
+    },
+    {
+      "number": 18,
+      "result": "passed",
+      "detail": "First submission time, prior act and prior review retained. New signed version submitted, reviewed and order closed with recorded resolution."
+    },
+    {
+      "number": 19,
+      "result": "passed",
+      "detail": "Transfer and receipt persisted. Ordinary early release denied; administrator recorded approved return, recipient and signed issue document."
+    },
+    {
+      "number": 20,
+      "result": "passed",
+      "detail": "Stale save rejected with current fields, first write retained."
+    },
+    {
+      "number": 21,
+      "result": "passed",
+      "detail": "TCP upload interrupted before Content-Length. No attachment appeared, malformed retry was rejected, complete retry downloaded byte-for-byte."
+    },
+    {
+      "number": 22,
+      "result": "passed",
+      "detail": "One durable queue record for replayed creation. Demo failure left order saved. Actual provider retry/delivery is separate."
+    },
+    {
+      "number": 23,
+      "result": "passed",
+      "detail": "Random token exposed only five allowed fields. Number and revoked token returned 404."
+    },
+    {
+      "number": 24,
+      "result": "passed",
+      "detail": "Role filtering and calculation endpoint verified. Boundary and pauses use dedicated fixture checks."
+    },
+    {
+      "number": 25,
+      "result": "passed",
+      "detail": "Cancellation released reserve, posted separate 500 ₽ refund and preserved original records and history."
+    },
+    {
+      "number": 26,
+      "result": "passed",
+      "detail": "Synthetic normalized JSON preview and one insertion, duplicate row reported and repeat file did not insert; subsequent numbering progressed."
+    }
+  ]
+}

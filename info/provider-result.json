@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-04T20:59:39.642Z",
+  "scenario": 22,
+  "order": 1,
+  "responses": [
+    503,
+    200
+  ],
+  "attempts": 2,
+  "sameIdempotencyKey": true,
+  "fixtureDeliveries": 1,
+  "providerResult": "local-gateway-fixture"
+}

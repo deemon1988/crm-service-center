@@ -1,0 +1,17 @@
+{
+  "scenario": 24,
+  "date": "2026-12-04T20:53:56.172Z",
+  "fixture": "deadline equality, 1 second late, waiting, missing, paused on time and overdue pending",
+  "kpi": {
+    "employee": 16,
+    "name": "KPI fixture",
+    "metric": "deadline",
+    "weight": 35,
+    "missing": 1,
+    "waiting": 1,
+    "success": 2,
+    "evaluated": 4,
+    "score": 50,
+    "overall": 29.17
+  }
+}

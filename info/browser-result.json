@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-05",
+  "browser": "Встроенный Chromium",
+  "createdOrder": 998957,
+  "title": "Браузерная проверка приёма",
+  "verified": [
+    "Вход менеджера",
+    "Обзор и карточка",
+    "Нормализация телефона и выбор совпавшего клиента",
+    "Создание мастерского заказа",
+    "Загрузка синтетического PNG",
+    "Выпуск квитанции",
+    "Вкладки документов и оплаты"
+  ],
+  "document": {
+    "id": 22,
+    "http": 200,
+    "bytes": 43388,
+    "prefix": "%PDF-"
+  },
+  "layoutMethod": "Разметка открытой формы с рабочими стилями измерена в отдельных областях просмотра; без имитации аппаратной клавиатуры.",
+  "viewports": [
+    {
+      "columns": "289px",
+      "controls": 15,
+      "height": 740,
+      "inner": 360,
+      "maxRight": 317,
+      "overflow": 0,
+      "smallestButton": 44,
+      "width": 360
+    },
+    {
+      "columns": "319px",
+      "controls": 15,
+      "height": 844,
+      "inner": 390,
+      "maxRight": 347,
+      "overflow": 0,
+      "smallestButton": 44,
+      "width": 390
+    },
+    {
+      "columns": "334.5px 334.5px",
+      "controls": 15,
+      "height": 1024,
+      "inner": 768,
+      "maxRight": 720,
+      "overflow": 0,
+      "smallestButton": 44,
+      "width": 768
+    },
+    {
+      "columns": "500px 500px",
+      "controls": 15,
+      "height": 768,
+      "inner": 1366,
+      "maxRight": 1302,
+      "overflow": 0,
+      "smallestButton": 44,
+      "width": 1366
+    },
+    {
+      "columns": "659px",
+      "controls": 15,
+      "height": 360,
+      "inner": 740,
+      "maxRight": 692,
+      "overflow": 0,
+      "smallestButton": 44,
+      "width": 740
+    },
+    {
+      "columns": "763px",
+      "controls": 15,
+      "height": 390,
+      "inner": 844,
+      "maxRight": 796,
+      "overflow": 0,
+      "smallestButton": 44,
+      "width": 844
+    },
+    {
+      "columns": "329px 329px",
+      "controls": 15,
+      "height": 768,
+      "inner": 1024,
+      "maxRight": 960,
+      "overflow": 0,
+      "smallestButton": 44,
+      "width": 1024
+    },
+    {
+      "columns": "319px",
+      "controls": 15,
+      "height": 320,
+      "inner": 390,
+      "maxRight": 347,
+      "overflow": 0,
+      "smallestButton": 44,
+      "width": 390
+    }
+  ]
+}
