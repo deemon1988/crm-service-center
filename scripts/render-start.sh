@@ -11,7 +11,7 @@ for migration in /app/migrations/00[2-9]_*.sql; do
     [ -f "$migration" ] || continue
     version=${migration##*/}
     version=${version%%_*}
-    applied=$(psql "$DATABASE_URL" -XAtq -v version="$version" -c 'SELECT EXISTS (SELECT 1 FROM schema_migrations WHERE version = :version)')
+    applied=$(psql "$DATABASE_URL" -XAtq -c "SELECT EXISTS (SELECT 1 FROM schema_migrations WHERE version = ${version})")
     if [ "$applied" != "t" ]; then
         psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f "$migration"
     fi

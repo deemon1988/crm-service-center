@@ -4,5 +4,6 @@ dist/
 bin/
 obj/
 .env
+.env.docker
 *.user
 server/wwwroot/

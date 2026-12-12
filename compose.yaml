@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: crm
+      POSTGRES_USER: crm_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.docker}
+    volumes:
+      - crm-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crm_app -d crm"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://crm_app:${POSTGRES_PASSWORD}@db:5432/crm
+      CRM_DEMO: ${CRM_DEMO:-1}
+      CRM_DEMO_PASSWORD: ${CRM_DEMO_PASSWORD:?Set CRM_DEMO_PASSWORD in .env.docker}
+      CRM_FONT: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+    ports:
+      - "${CRM_LOCAL_PORT:-5089}:10000"
+    restart: unless-stopped
+
+volumes:
+  crm-postgres:
