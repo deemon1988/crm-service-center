@@ -31,10 +31,11 @@ function Login({onLogin}:{onLogin:(user:User)=>void}){
   </div>
  </main>;
 }
-function TwoFactorModal({user,onChange,onClose}:{user:User&{totpEnabled?:boolean},onChange:(enabled:boolean)=>void,onClose:()=>void}){
+function TwoFactorModal({user,onChange,onClose}:{user:User&{totpEnabled?:boolean,totp_enabled?:boolean},onChange:(enabled:boolean)=>void,onClose:()=>void}){
  const [setup,setSetup]=useState<{secret:string,qr:string}|null>(null);
  const [showManual,setShowManual]=useState(false);
  const [err,setErr]=useState('');
+ const enabled=Boolean(user.totpEnabled??user.totp_enabled);
  return <div style={{position:'fixed',inset:0,background:'rgba(15,23,42,.45)',display:'grid',placeItems:'center',zIndex:50,padding:16}} onClick={onClose}>
   <div className="login-card" style={{maxWidth:420,width:'100%',margin:0}} onClick={e=>e.stopPropagation()}>
    <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12}}>
@@ -42,7 +43,7 @@ function TwoFactorModal({user,onChange,onClose}:{user:User&{totpEnabled?:boolean
     <button type="button" className="subtle" onClick={onClose}>✕</button>
    </div>
    {err&&<ErrorBox text={err}/>}
-   {user.totpEnabled?<>
+   {enabled?<>
     <p className="muted">2FA включена для аккаунта <b>{user.login}</b>. Вы можете полностью удалить привязку 2FA.</p>
     <Form fields={[{name:'password',label:'Текущий пароль',type:'password',required:true},{name:'code',label:'Код 2FA (6 цифр)',required:true}]}
       button="Удалить 2FA" submit={async value=>{await api('/2fa/disable','POST',value);onChange(false);onClose();}}/>
@@ -203,7 +204,7 @@ function App(){
      <button className="subtle icon-button" aria-label="Выйти" onClick={async()=>{await api('/logout','POST');setUser(undefined);go('/');}}><Icon name="logout"/></button>
     </div></header>
    <main className="content">{page}</main>
-   {twoFactorOpen&&<TwoFactorModal user={user} onChange={totpEnabled=>setUser({...user,totpEnabled} as User)} onClose={()=>setTwoFactorOpen(false)}/>}
+   {twoFactorOpen&&<TwoFactorModal user={user} onChange={totpEnabled=>setUser({...user,totpEnabled,totp_enabled:totpEnabled} as User)} onClose={()=>setTwoFactorOpen(false)}/>}
   </div>
  </div>;
 }
