@@ -1,0 +1,24 @@
+databases:
+  - name: crm-service-center-db
+    databaseName: crm
+    user: crm_app
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: crm-service-center
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: crm-service-center-db
+          property: connectionString
+      - key: CRM_DEMO
+        value: "0"
+      - key: CRM_BOOTSTRAP_PASSWORD
+        generateValue: true

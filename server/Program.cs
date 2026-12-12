@@ -26,7 +26,23 @@ foreach (var envPath in new[] { Path.Combine(Directory.GetCurrentDirectory(), ".
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
 var demo = builder.Configuration["CRM_DEMO"] == "1";
-var connection = builder.Configuration["CRM_DB"] ?? throw new InvalidOperationException("Set CRM_DB");
+var connection = builder.Configuration["CRM_DB"] ?? builder.Configuration["DATABASE_URL"] ?? throw new InvalidOperationException("Set CRM_DB or DATABASE_URL");
+if (Uri.TryCreate(connection, UriKind.Absolute, out var databaseUri) &&
+    (databaseUri.Scheme == "postgres" || databaseUri.Scheme == "postgresql"))
+{
+    var credentials = databaseUri.UserInfo.Split(':', 2);
+    if (credentials.Length != 2 || string.IsNullOrEmpty(databaseUri.AbsolutePath.Trim('/')))
+        throw new InvalidOperationException("DATABASE_URL is not a valid PostgreSQL URL.");
+    connection = new NpgsqlConnectionStringBuilder
+    {
+        Host = databaseUri.Host,
+        Port = databaseUri.IsDefaultPort ? 5432 : databaseUri.Port,
+        Database = Uri.UnescapeDataString(databaseUri.AbsolutePath.Trim('/')),
+        Username = Uri.UnescapeDataString(credentials[0]),
+        Password = Uri.UnescapeDataString(credentials[1]),
+        SslMode = SslMode.Require
+    }.ConnectionString;
+}
 builder.Services.AddSingleton(NpgsqlDataSource.Create(connection));
 builder.Services.AddHostedService<NotificationWorker>();
 builder.Services.AddRateLimiter(options =>
